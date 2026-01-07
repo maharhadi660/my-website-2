@@ -1,0 +1,514 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage Elite | The World's Best VIP Travel</title>
+    <!-- Icons and Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-gold-dark: #AA8C2C;
+            --dark-blue: #0B1021;
+            --deep-navy: #141E30;
+            --text-light: #F4F4F4;
+            --text-muted: #B0B0B0;
+            --white: #FFFFFF;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        /* --- RESET & GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark-blue);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        
+        h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--primary-gold); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 16, 33, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-gold);
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary-gold); }
+
+        .btn-vip {
+            padding: 10px 25px;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .btn-vip:hover { background: var(--primary-gold); color: var(--dark-blue); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(11, 16, 33, 0.6), rgba(11, 16, 33, 0.8)), url('https://picsum.photos/seed/luxurytravelhero/1920/1080');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-gold);
+            color: var(--dark-blue);
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .btn-cta:hover { background-color: var(--white); }
+
+        /* --- SECTIONS GENERAL --- */
+        section { padding: 100px 5%; }
+        
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 15px; }
+        .section-header span { 
+            display: block; 
+            width: 60px; 
+            height: 3px; 
+            background: var(--primary-gold); 
+            margin: 0 auto; 
+        }
+
+        /* --- DESTINATIONS (Cards) --- */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--deep-navy);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--primary-gold); }
+
+        .card-img-wrapper {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card:hover .card-img-wrapper img { transform: scale(1.1); }
+
+        .card-content { padding: 25px; }
+        .card-content h3 { margin-bottom: 10px; font-size: 1.5rem; color: var(--white); }
+        .card-content p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .price { font-size: 1.2rem; color: var(--primary-gold); font-weight: bold; font-family: var(--font-body); }
+
+        /* --- SERVICES --- */
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+        .service-box {
+            text-align: center;
+            width: 300px;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+        }
+        .service-box i { font-size: 3rem; color: var(--primary-gold); margin-bottom: 20px; }
+        .service-box h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 15px; }
+        .service-box p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- THE MASSIVE GALLERY (400 PICS) --- */
+        #gallery {
+            background-color: #080b16;
+        }
+        
+        .gallery-intro {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+        }
+
+        .massive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* Small size for mosaic */
+            gap: 5px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .mosaic-item {
+            height: 120px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .mosaic-item:hover { opacity: 1; z-index: 10; transform: scale(1.5); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+
+        .mosaic-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- BOOKING FORM --- */
+        .booking-section {
+            background: linear-gradient(rgba(11,16,33,0.9), rgba(11,16,33,0.9)), url('https://picsum.photos/seed/plane/1920/600');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border: 1px solid var(--primary-gold);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--primary-gold); font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            color: var(--white);
+            font-family: var(--font-body);
+        }
+        .form-group input:focus { outline: none; border-color: var(--primary-gold); }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-gold);
+            color: var(--dark-blue);
+            padding: 15px;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background: var(--white); }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #05070d;
+            padding: 80px 5% 30px;
+            border-top: 1px solid #222;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        .footer-col h3 { margin-bottom: 25px; font-size: 1.4rem; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: var(--text-muted); }
+        .footer-col ul li a:hover { color: var(--primary-gold); padding-left: 5px; }
+        .socials a { color: var(--white); margin-right: 15px; font-size: 1.2rem; }
+        .socials a:hover { color: var(--primary-gold); }
+        .copyright { text-align: center; border-top: 1px solid #222; padding-top: 30px; color: #555; font-size: 0.8rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for mobile demo */
+            .massive-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+            .mosaic-item { height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Voyage <span style="color:var(--primary-gold)">Elite</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#services">VIP Services</a></li>
+            <li><a href="#gallery">Gallery (400+)</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn-vip">Book Now</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Travel Beyond <br>Ordinary</h1>
+        <p>Experience the world's most exclusive destinations with our bespoke VIP travel services. Where luxury meets the extraordinary.</p>
+        <button class="btn-cta">Start Your Journey</button>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations">
+        <div class="section-header">
+            <h2>Exclusive Destinations</h2>
+            <span></span>
+        </div>
+        <div class="destinations-grid">
+            <!-- Destination 1 -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://picsum.photos/seed/maldives/600/400" alt="Maldives">
+                </div>
+                <div class="card-content">
+                    <h3>Private Maldives</h3>
+                    <p>Stay on a private island resort with over-water villas and personal butlers.</p>
+                    <span class="price">Starting $5,000 / night</span>
+                </div>
+            </div>
+            <!-- Destination 2 -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://picsum.photos/seed/paris/600/400" alt="Paris">
+                </div>
+                <div class="card-content">
+                    <h3>Luxury Paris</h3>
+                    <p>Private tour of the Louvre after hours and dining at the Eiffel Tower summit.</p>
+                    <span class="price">Starting $3,200 / trip</span>
+                </div>
+            </div>
+            <!-- Destination 3 -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://picsum.photos/seed/swiss/600/400" alt="Swiss Alps">
+                </div>
+                <div class="card-content">
+                    <h3>Swiss Alps Retreat</h3>
+                    <p>Helicopter skiing and 5-star chalet experiences in Zermatt.</p>
+                    <span class="price">Starting $8,500 / week</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Services -->
+    <section id="services" style="background-color: #0d111c;">
+        <div class="section-header">
+            <h2>VIP Services</h2>
+            <span></span>
+        </div>
+        <div class="services-container">
+            <div class="service-box">
+                <i class="fa-solid fa-jet-fighter"></i>
+                <h4>Private Jets</h4>
+                <p>Charter flights to any destination worldwide with luxury cabin service.</p>
+            </div>
+            <div class="service-box">
+                <i class="fa-solid fa-ship"></i>
+                <h4>Super Yachts</h4>
+                <p>Cruise the Mediterranean on a fully crewed mega-yacht.</p>
+            </div>
+            <div class="service-box">
+                <i class="fa-solid fa-car"></i>
+                <h4>Luxury Transfers</h4>
+                <p>Rolls Royce and Maybach transfers with professional chauffeurs.</p>
+            </div>
+            <div class="service-box">
+                <i class="fa-solid fa-user-tie"></i>
+                <h4>Concierge</h4>
+                <p>24/7 personal assistance for bookings, reservations, and special requests.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MASSIVE GALLERY (400 Images) -->
+    <section id="gallery">
+        <div class="section-header">
+            <h2>World Collection</h2>
+            <span></span>
+            <p class="gallery-intro">A mosaic of 400+ curated travel moments from our global clientele.</p>
+        </div>
+        
+        <!-- This div will be filled by JavaScript to handle 400 images efficiently -->
+        <div class="massive-grid" id="gallery-container"></div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="contact" class="booking-section">
+        <div class="section-header">
+            <h2 style="color: var(--primary-gold)">Plan Your Trip</h2>
+            <span style="background: var(--white);"></span>
+        </div>
+        <div class="form-container">
+            <form>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Mr. John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Destination Interest</label>
+                    <select>
+                        <option>Maldives</option>
+                        <option>Europe Tour</option>
+                        <option>Dubai Luxury</option>
+                        <option>Private Island</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="4" placeholder="Tell us about your dream trip..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Request Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">Voyage <span style="color:var(--primary-gold)">Elite</span></div>
+                <p style="margin-top: 20px; color: #777;">Redefining luxury travel for the modern elite. Your journey, our passion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Follow Us</h3>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Voyage Elite. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- SCRIPT TO GENERATE 400 IMAGES -->
+    <script>
+        const galleryContainer = document.getElementById('gallery-container');
+        
+        // Loop to create 400 images
+        for (let i = 1; i <= 400; i++) {
+            const item = document.createElement('div');
+            item.className = 'mosaic-item';
+            
+            const img = document.createElement('img');
+            // Using Picsum with a random seed based on 'i' so every image is unique
+            img.src = `https://picsum.photos/seed/travel${i}/300/300`;
+            img.alt = `Travel Memory ${i}`;
+            img.loading = "lazy"; // Important for performance with 400 images
+            
+            item.appendChild(img);
+            galleryContainer.appendChild(item);
+        }
+
+        console.log("Gallery loaded with 400+ exclusive images.");
+    </script>
+
+</body>
+</html>
